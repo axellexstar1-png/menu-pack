@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Aspire SMP — Boutique</title>
+<meta name="claude:search" content="Boutique du serveur Minecraft Aspire SMP : grades VIP, VIP+ et Élite, clés de caisses et cosmétiques, liens vers la boutique Tebex. Ciel violet lavande et coffre d'améthyste.">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:24px;padding:28px 0 6px}
+.hero .chest{width:100%;max-width:360px;justify-self:center;filter:drop-shadow(0 20px 30px rgba(90,20,160,.4));animation:flot 6s ease-in-out infinite}
+.hero .txt{text-align:center}
+.hero h1{font-size:clamp(36px,5vw,60px)}
+.hero p{font-weight:600;margin:16px 0 0}
+.hero p small{display:block;font-weight:500;color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.cats a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;background:rgba(255,255,255,.6);border:2px solid var(--line);font-weight:700;text-decoration:none}
+.cats a:hover{background:#fff}
+.g{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pk{text-align:center;padding:24px 18px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pk img{height:80px;width:auto;object-fit:contain;margin-bottom:6px;filter:drop-shadow(0 6px 8px rgba(60,20,120,.3))}
+.pk h3{font-size:26px}
+.pk .p{font-weight:700;font-size:18px}
+.pk .p small{font-weight:500;color:var(--mute)}
+.pk .btn{margin-top:12px;min-width:150px}
+.g4 .pk h3{font-size:20px}
+.g4 .pk img{height:70px}
+.rank-vip{--c:#2fb84a}.rank-vipp{--c:#2f8cff}.rank-elite{--c:#f0a51c}
+.g3 .pk{border-top:5px solid var(--c)}
+.cos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;padding:24px 30px}
+.cos img{width:170px;border-radius:14px}
+.cos h3{font-size:26px}
+.cos p{margin:8px 0 14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:6px 14px;border-radius:10px;font-weight:800;color:#fff;font-family:Cinzel,serif;text-shadow:0 2px 0 rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.6)}
+.soon{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:#3a1d63;color:#fff;font-size:13px;font-weight:600}
+.note{text-align:center;color:var(--mute);font-size:14px;margin-top:26px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero .chest{max-width:230px}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.cos{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.chips{justify-content:center}}
+@media(max-width:520px){.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a href="index.html" class="logo"><img src="img/logo.png" alt="Aspire SMP"></a>
+ <div class="tabs"><a href="index.html" >★ Voter</a><a href="boutique.html" aria-current="page">🛒 Boutique</a></div>
+ <button class="ip" id="ip" type="button"><span aria-hidden="true">⧉</span><span><small>Copier l'IP :</small><b>aspiresmp.mine.fun</b></span></button>
+</div></nav>
+<main class="wrap">
+ <section class="hero">
+  <img class="chest" src="img/chest.png" alt="Coffre d'obsidienne rempli de cristaux d'améthyste">
+  <div class="txt"><h1 class="title">Boutique Aspire</h1>
+  <p>Soutiens le serveur.<small>Paiement sécurisé par Tebex, livraison en jeu sur ton pseudo.</small></p></div>
+ </section>
+ <div class="cats"><a href="#grades">👑 Grades</a><a href="#cles">🔑 Clés</a><a href="#cosmetiques">🎨 Cosmétiques</a></div>
+ <div class="sep" id="grades"><span>Grades</span></div>
+ <div class="g g3" id="ranks"></div>
+ <div class="sep" id="cles"><span>Clés</span></div>
+ <div class="g g4" id="keys"></div>
+ <div class="sep" id="cosmetiques"><span>Cosmétiques</span></div>
+ <section class="frame cos">
+  <img src="img/perso.png" alt="Joueur Minecraft couronné entouré d'une aura de particules violettes">
+  <div><h3>Tags et auras</h3>
+  <p>Un tag en dégradé à côté de ton pseudo dans le chat, et une aura de particules qui tourne autour de toi. Ils s'obtiennent déjà en jeu avec <b>/tags</b> et <b>/auras</b>.</p>
+  <div class="chips"><span style="background:linear-gradient(90deg,#7a1cff,#e3b8ff)">Néant</span><span style="background:linear-gradient(90deg,#ff3d00,#ffb21a)">Foudroyé</span><span style="background:linear-gradient(90deg,#2fd5ff,#9ef1ff)">Glacial</span><span style="background:linear-gradient(90deg,#c9a227,#fff3b0)">Légende</span></div>
+  <span class="soon">Bientôt sur la boutique</span></div>
+ </section>
+ <p class="note">Prix relevés sur la boutique Tebex le 9 décembre 2026. En cas de différence, c'est le prix affiché sur Tebex qui compte.</p>
+</main>
+<script>
+const S='https://aspiresmp.tebex.store/';
+const R=[['VIP','5,99 €','cr_vip.png','rank-vip'],['VIP+','11,99 €','cr_vipp.png','rank-vipp'],['Élite','23,99 €','cr_elite.png','rank-elite']];
+const K=[['Commune','1,19 €','k_com.png'],['Épique','2,39 €','k_epi.png'],['Spawner','5,99 €','k_spa.png'],['Légendaire','8,39 €','k_leg.png']];
+document.getElementById('ranks').innerHTML=R.map(([n,p,i,c])=>'<article class="frame pk '+c+'"><img src="img/'+i+'" alt=""><h3>'+n+'</h3><div class="p">'+p+' <small>/ mois</small></div><a class="btn" href="'+S+'" target="_blank" rel="noopener">Voir ›</a></article>').join('');
+document.getElementById('keys').innerHTML=K.map(([n,p,i])=>'<article class="frame pk"><img src="img/'+i+'" alt=""><h3>Clé '+n+'</h3><div class="p">'+p+'</div><a class="btn" href="'+S+'category/crate-keys" target="_blank" rel="noopener">Voir ›</a></article>').join('');
+</script>
+<footer>✦ Aspire SMP n'est pas affilié à Mojang ni à Microsoft ✦</footer>
+<script src="commun.js"></script>
+</body>
+</html>
