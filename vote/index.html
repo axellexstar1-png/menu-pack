@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspire SMP — Vote et boutique</title>
+<meta name="claude:search" content="Page officielle de vote et de boutique du serveur Minecraft Aspire SMP. On y trouve les trois sites de vote avec leurs récompenses, et la boutique avec les grades et les clés de caisses. Style obsidienne fêlée et éclats d'améthyste, sombre et violet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un serveur de jeu fier de son univers, chaleureux avec les joueurs
+   IDEA: un portail du Néant en obsidienne fêlée, d'où sortent les liens
+   PICTURE: portail SVG, cadre d'obsidienne fissuré, cristaux d'améthyste, lueur violette
+   COLOUR+TYPE: obsidienne #120a1f, améthyste #b06cff, éclat #f0dcff ; Cinzel (titres gravés) + Outfit
+   LAYOUT: bannière portail plein écran, bande « Voter » (3 cartes), bande « Boutique », pied */
+:root{color-scheme:dark;--bg:#120a1f;--bg2:#1c1030;--card:#22133a;--line:#3c1f60;--ink:#f3ecff;--mute:#bba9d6;--am:#b06cff;--am2:#d9a6ff;--glow:#7a2cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--am);background:var(--am);color:#16092a;transition:transform .15s,box-shadow .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 28px -6px var(--glow);outline:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(88vh,760px)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:.01em}
+.hero p{color:var(--mute);font-size:18px;max-width:34em;margin:18px 0 26px}
+.ip{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.ip b{color:var(--ink);font-weight:700}
+.ip button{min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.portal{width:100%;aspect-ratio:1;max-width:560px;justify-self:center}
+.portal .swirl{transform-origin:50% 52%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portal .tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.portal{max-width:360px;order:-1}}
+</style>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Aspire SMP</h1>
+   <p>Vote chaque jour pour le serveur et gagne des récompenses en jeu. La boutique t'ouvre les grades et les clés de caisses : tout aide le serveur à grandir.</p>
+   <div class="acts">
+    <a class="btn" href="#voter">Voter maintenant</a>
+    <a class="btn ghost" href="#boutique">La boutique</a>
+   </div>
+   <div class="ip">Adresse <b id="ip">aspiresmp.mine.fun</b><button type="button" id="cp">Copier</button></div>
+  </div>
+  <svg class="portal" viewBox="0 0 400 400" role="img" aria-label="Portail d'obsidienne fêlée entouré de cristaux d'améthyste">
+   <defs>
+    <radialGradient id="vo" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#e3b8ff"/><stop offset=".35" stop-color="#8a2be2"/><stop offset="1" stop-color="#1a0033"/></radialGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="10"/></filter>
+    <g id="cr"><polygon points="0,0 10,-46 20,0" fill="#c58cff"/><polygon points="10,-46 20,0 10,4" fill="#8f4fe0"/><line x1="10" y1="-42" x2="7" y2="-4" stroke="#f0dcff" stroke-width="2"/></g>
+   </defs>
+   <ellipse cx="200" cy="360" rx="150" ry="18" fill="#000" opacity=".45"/>
+   <rect x="70" y="40" width="260" height="310" rx="10" fill="#7a2cff" opacity=".35" filter="url(#bl)"/>
+   <rect x="70" y="40" width="260" height="310" fill="#120a1f"/>
+   <g fill="#20112f" stroke="#0a0510" stroke-width="3">
+    <rect x="70" y="40" width="65" height="52"/><rect x="135" y="40" width="65" height="52"/><rect x="200" y="40" width="65" height="52"/><rect x="265" y="40" width="65" height="52"/>
+    <rect x="70" y="92" width="52" height="64"/><rect x="70" y="156" width="52" height="64"/><rect x="70" y="220" width="52" height="64"/><rect x="70" y="284" width="52" height="66"/>
+    <rect x="278" y="92" width="52" height="64"/><rect x="278" y="156" width="52" height="64"/><rect x="278" y="220" width="52" height="64"/><rect x="278" y="284" width="52" height="66"/>
+    <rect x="122" y="298" width="52" height="52"/><rect x="174" y="298" width="52" height="52"/><rect x="226" y="298" width="52" height="52"/>
+   </g>
+   <g fill="#3c1f60"><rect x="80" y="50" width="18" height="10"/><rect x="214" y="58" width="24" height="10"/><rect x="286" y="170" width="14" height="22"/><rect x="80" y="236" width="20" height="14"/><rect x="186" y="312" width="22" height="12"/></g>
+   <rect x="122" y="92" width="156" height="206" fill="url(#vo)"/>
+   <g class="swirl" opacity=".55" fill="none" stroke="#f0dcff" stroke-width="3" stroke-linecap="round">
+    <path d="M200 140 q50 20 30 70 q-20 50 -70 20"/><path d="M200 250 q-50 -20 -30 -70 q20 -50 70 -20" opacity=".6"/>
+   </g>
+   <g stroke="#e6c8ff" stroke-width="3" fill="none" stroke-linejoin="round">
+    <polyline points="98,40 104,62 96,80 108,92"/><polyline points="330,128 312,138 318,160 300,172"/><polyline points="70,246 88,254 84,272 100,284"/><polyline points="246,350 240,332 252,318 244,298"/>
+   </g>
+   <use href="#cr" transform="translate(52,52) rotate(-40)"/><use href="#cr" transform="translate(62,44) rotate(-10) scale(.7)"/>
+   <use href="#cr" transform="translate(330,48) rotate(40)"/><use href="#cr" transform="translate(322,36) rotate(12) scale(.7)"/>
+   <use href="#cr" transform="translate(66,356) rotate(-140)"/><use href="#cr" transform="translate(334,350) rotate(140)"/>
+   <use href="#cr" transform="translate(196,40) scale(.8)"/>
+   <g fill="#f0dcff"><circle class="tw" cx="150" cy="24" r="3"/><circle class="tw" cx="356" cy="210" r="3" style="animation-delay:.9s"/><circle class="tw" cx="40" cy="160" r="2.5" style="animation-delay:1.6s"/></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.vote{background:var(--bg2);border-block:1px solid var(--line)}
+.vote h2,.shop h2{font-size:clamp(30px,4vw,46px)}
+.lead{color:var(--mute);max-width:46em;margin:12px 0 28px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.vc .n{font-family:Cinzel,serif;font-size:44px;color:var(--am2);line-height:1}
+.vc h3{font-size:22px}
+.vc p{margin:0;color:var(--mute)}
+.vc .btn{margin-top:auto}
+.rew{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rew span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.rew span b{color:var(--am2)}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band vote" id="voter">
+ <div class="wrap">
+  <h2>Voter pour Aspire</h2>
+  <p class="lead">Un vote par site, toutes les 24 heures. Mets ton pseudo Minecraft exact sur le site de vote : la récompense arrive toute seule en jeu, même si tu n'es pas connecté sur le moment.</p>
+  <div class="cards" id="sites"></div>
+  <div class="rew"><span>Chaque vote : <b>500 $</b></span><span>+ <b>1 Clé Commune</b></span><span>En jeu : <b>/vote</b></span></div>
+ </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pk h3{font-size:20px}
+.pk .p{font-size:28px;font-weight:700;color:var(--am2);white-space:nowrap}
+.pk .s{color:var(--mute);font-size:14px}
+.pk .btn{margin-top:10px}
+.sub{font-family:Cinzel,serif;font-size:22px;margin:34px 0 14px;color:var(--am2)}
+.note{color:var(--mute);font-size:14px;margin-top:22px}
+</style>
+<section class="band shop" id="boutique">
+ <div class="wrap">
+  <h2>La boutique</h2>
+  <p class="lead">Le paiement se fait sur la boutique officielle Tebex, sécurisée. Ton achat est livré en jeu sur ton pseudo, en général en quelques minutes.</p>
+  <h3 class="sub">Grades</h3>
+  <div class="grid" id="ranks"></div>
+  <h3 class="sub">Clés de caisses</h3>
+  <div class="grid" id="keys"></div>
+  <p class="note">Prix affichés tels que sur la boutique au 9 décembre 2026. En cas de différence, c'est le prix de la boutique Tebex qui compte.</p>
+  <p style="margin-top:22px"><a class="btn" href="https://aspiresmp.tebex.store/">Ouvrir la boutique</a></p>
+ </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+<footer class="band"><div class="wrap"><span>Aspire SMP · aspiresmp.mine.fun</span><span>Aspire SMP n'est pas affilié à Mojang ni à Microsoft.</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITES=[
+ {n:'Serveur-Minecraft',u:'https://serveur-minecraft.com/5960',d:'Le classement des serveurs français.'},
+ {n:'Top-Serveurs',u:'https://top-serveurs.net/minecraft/vote/aspire-smp',d:'Un des plus gros sites de vote en France.'},
+ {n:'Minecraft-MP',u:'https://minecraft-mp.com/server/364357/vote/',d:'Le classement international.'}
+];
+const STORE='https://aspiresmp.tebex.store/';
+const RANKS=[{n:'VIP',p:'5,99 €',s:'Abonnement mensuel'},{n:'VIP+',p:'11,99 €',s:'Abonnement mensuel'},{n:'Élite',p:'23,99 €',s:'Abonnement mensuel'}];
+const KEYS=[{n:'Clé Commune',p:'1,19 €'},{n:'Clé Épique',p:'2,39 €'},{n:'Clé Spawner',p:'5,99 €'},{n:'Clé Légendaire',p:'8,39 €'}];
+document.getElementById('sites').innerHTML=SITES.map((s,i)=>`<article class="vc"><div class="n">${i+1}</div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><a class="btn" href="${esc(s.u)}" rel="noopener">Voter sur ${esc(s.n)}</a></article>`).join('');
+const pk=(x,cat)=>`<article class="pk"><h3>${esc(x.n)}</h3><div class="p">${esc(x.p)}</div>${x.s?`<div class="s">${esc(x.s)}</div>`:''}<a class="btn ghost" href="${STORE}${cat}" rel="noopener">Acheter</a></article>`;
+document.getElementById('ranks').innerHTML=RANKS.map(x=>pk(x,'')).join('');
+document.getElementById('keys').innerHTML=KEYS.map(x=>pk(x,'category/crate-keys')).join('');
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aspiresmp.mine.fun');cp.textContent='Copié !'}catch(e){cp.textContent='Sélectionne l\'adresse'}setTimeout(()=>cp.textContent='Copier',1800)});
+}
+</script>
+</body>
+</html>
