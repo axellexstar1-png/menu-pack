@@ -1,0 +1,316 @@
+# ============================================
+# Configuration du plugin Loup-Garou Minecraft
+# Version: 1.6
+# ============================================
+
+# Ne modifiez pas cette valeur - elle permet la mise à jour automatique de la config
+config-version: 10
+
+# Langue du plugin (fr, en)
+language: fr
+
+# Vérificateur de mises à jour
+update-checker:
+  # Activer la vérification des mises à jour
+  enabled: true
+  # Inclure les pre-releases dans les vérifications
+  include-prereleases: false
+
+# Emplacements pour le jeu
+locations:
+  # Map Médiévale (Cosii) : feu de camp au centre de la place, 12 places sur les dalles en bouleau
+  campfire:
+    world: lg_medieval
+    x: 219.0
+    y: 90.0
+    z: 231.0
+
+  chasseur-tp:
+    world: lg_medieval
+    x: 219.5
+    y: 106.0
+    z: 231.5
+    yaw: 0.0
+    pitch: 90.0
+
+  spawns:
+    1:
+      world: lg_medieval
+      x: 213.5
+      y: 90.5
+      z: 228.5
+      yaw: -63.4
+      pitch: 10.0
+    2:
+      world: lg_medieval
+      x: 216.5
+      y: 90.5
+      z: 225.5
+      yaw: -26.6
+      pitch: 10.0
+    3:
+      world: lg_medieval
+      x: 219.5
+      y: 90.5
+      z: 224.5
+      yaw: 0.0
+      pitch: 10.0
+    4:
+      world: lg_medieval
+      x: 222.5
+      y: 90.5
+      z: 225.5
+      yaw: 26.6
+      pitch: 10.0
+    5:
+      world: lg_medieval
+      x: 225.5
+      y: 90.5
+      z: 228.5
+      yaw: 63.4
+      pitch: 10.0
+    6:
+      world: lg_medieval
+      x: 226.5
+      y: 90.5
+      z: 231.5
+      yaw: 90.0
+      pitch: 10.0
+    7:
+      world: lg_medieval
+      x: 225.5
+      y: 90.5
+      z: 234.5
+      yaw: 116.6
+      pitch: 10.0
+    8:
+      world: lg_medieval
+      x: 222.5
+      y: 90.5
+      z: 237.5
+      yaw: 153.4
+      pitch: 10.0
+    9:
+      world: lg_medieval
+      x: 219.5
+      y: 90.5
+      z: 238.5
+      yaw: -180.0
+      pitch: 10.0
+    10:
+      world: lg_medieval
+      x: 216.5
+      y: 90.5
+      z: 237.5
+      yaw: -153.4
+      pitch: 10.0
+    11:
+      world: lg_medieval
+      x: 213.5
+      y: 90.5
+      z: 234.5
+      yaw: -116.6
+      pitch: 10.0
+    12:
+      world: lg_medieval
+      x: 212.5
+      y: 90.5
+      z: 231.5
+      yaw: -90.0
+      pitch: 10.0
+
+# Paramètres du jeu
+game:
+  # Nombre minimum de joueurs pour démarrer
+  min-players: 4
+
+  # Nombre de joueurs pour avoir 2 loups-garous
+  two-wolves-threshold: 9
+
+  # Nombre de joueurs pour avoir 3 loups-garous
+  three-wolves-threshold: 14
+
+  # Configuration des rôles
+  # Format pour chaque rôle:
+  #   enabled: true/false - Activer ou désactiver le rôle
+  #   threshold: nombre - Nombre minimum de joueurs pour que le rôle apparaisse
+  #   chance: 0.0-1.0 - Probabilité d'apparition (1.0 = toujours, 0.5 = 50%, etc.)
+  roles:
+    cupidon:
+      enabled: true
+      threshold: 9
+      chance: 1.0
+    
+    ange:
+      enabled: true
+      threshold: 9
+      chance: 1.0
+    
+    voleur:
+      enabled: true
+      threshold: 6
+      chance: 0.5
+    
+    petite-fille:
+      enabled: true
+      threshold: 0
+      chance: 1.0
+    
+    chasseur:
+      enabled: true
+      threshold: 0
+      chance: 1.0
+    
+    sorciere:
+      enabled: true
+      threshold: 0
+      chance: 1.0
+    
+    voyante:
+      enabled: true
+      threshold: 0
+      chance: 1.0
+
+    # Salvateur : protège un joueur chaque nuit (pas deux fois de suite le même)
+    salvateur:
+      enabled: true
+      threshold: 11
+      chance: 1.0
+
+    # Ancien : survit à la première attaque des loups
+    ancien:
+      enabled: true
+      threshold: 13
+      chance: 1.0
+
+  # Durée du compte à rebours avant le début (secondes)
+  countdown-duration: 10
+
+  # Durées des phases (secondes)
+  timers:
+    voleur: 60
+    cupidon: 60
+    voyante: 30
+    salvateur: 30
+    loups-garous: 30  # par loup-garou (multiplié par le nombre)
+    sorciere: 30
+    vote-capitaine: 60
+    debat: 300  # 5 minutes
+    chasseur: 30
+    capitaine-succession: 30
+    capitaine-tiebreaker: 60
+
+  # Vote du capitaine
+  capitaine:
+    # Le vote du capitaine compte double
+    vote-double: true
+
+# Paramètres d'affichage
+display:
+  # Afficher les particules lors des morts
+  death-particles: true
+
+  # Afficher la foudre lors des morts
+  death-lightning: true
+
+  # Effet de cécité la nuit
+  night-blindness: true
+
+  # Afficher la trace de balle du chasseur
+  chasseur-bullet-trace: true
+
+  # Afficher les messages de debug
+  debug-messages: false
+
+# Paramètres des rôles
+roles:
+  # Casques des rôles (items Minecraft)
+  helmets:
+    loup-garou: RED_DYE
+    villageois: GREEN_DYE
+    petite-fille: PURPLE_DYE
+    voyante: PINK_DYE
+    sorciere: GRAY_DYE
+    cupidon: LIGHT_GRAY_DYE
+    chasseur: CYAN_DYE
+    voleur: BROWN_DYE
+    ange: LIGHT_BLUE_DYE
+    salvateur: WHITE_DYE
+    ancien: ORANGE_DYE
+    capitaine: BLUE_DYE
+    mort: CARVED_PUMPKIN
+
+# Paramètres des GUI
+gui:
+  # Titres personnalisés (laisser vide pour utiliser les valeurs par défaut de la langue)
+  titles:
+    vote: ""
+    vote-capitaine: ""
+    loup-garou: ""
+    voyante: ""
+    sorciere: ""
+    cupidon: ""
+  
+  # Mode de vote: "gui" ou "click"
+  # gui: Utilise les menus GUI pour voter (par défaut)
+  # click: Utilise le clic gauche sur les joueurs pour voter directement
+  vote-mode: "gui"
+
+# Paramètres avancés
+advanced:
+  # Sauvegarder les statistiques des parties
+  save-stats: true
+
+  # Permettre aux spectateurs de voir les morts
+  spectators-see-dead: true
+
+  # Téléporter automatiquement les joueurs aux spawns
+  auto-teleport-spawns: true
+
+  # Geler les joueurs pendant les phases de nuit
+  freeze-during-night: true
+
+messages:
+  game-start: "&eLa partie commence !"
+  game-stop: "&cLa partie a été arrêtée."
+
+websocket:
+  url: "ws://localhost:8080"
+  enabled: false
+  reconnect-interval: 10
+  secret: "MY_SUPER_SECRET_KEY_123"
+
+# Intégration SkinsRestorer
+skinsrestorer:
+  # Activer l'intégration SkinsRestorer
+  # Change le skin des loups-garous pendant leur tour uniquement
+  enabled: false
+  
+  # URL du skin Minecraft à utiliser pour le loup-garou
+  # Vous pouvez utiliser une URL de skin Minecraft (ex: https://mineskin.eu/...)
+  # Ou un nom de joueur Minecraft
+  werewolf-skin-url: "https://cdn.eradium.fr/lgrsp/ww.png"
+
+# Chat vocal en jeu (nécessite le plugin Simple Voice Chat sur le serveur)
+voice:
+  # Activer la gestion du vocal pendant les parties
+  enabled: true
+  # La Petite Fille entend les loups se parler pendant la nuit
+  petite-fille-entend-loups: true
+
+# Bot Discord : gère le vocal Discord pendant les parties (aucun port à ouvrir)
+discord:
+  # Mettre true une fois le token collé ci-dessous
+  enabled: false
+  # Le token du bot (portail développeur Discord > Bot > Reset Token). Ne le donne à personne !
+  token: "COLLE_LE_TOKEN_ICI"
+  # ID du serveur Discord (laisser vide = le premier serveur où le bot est invité)
+  serveur-id: ""
+  # Noms des salons vocaux (le bot les crée s'ils n'existent pas)
+  salons:
+    village: "🏡 Village"
+    taniere: "🐺 Tanière"
+    cimetiere: "🪦 Cimetière"
+  # Les morts : "muets" = restent au Village sans pouvoir parler (ils écoutent la partie)
+  #             "cimetiere" = vont au Cimetière où ils parlent entre eux
+  morts: "muets"
