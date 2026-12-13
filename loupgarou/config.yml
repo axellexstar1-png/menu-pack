@@ -314,3 +314,10 @@ discord:
   # Les morts : "muets" = restent au Village sans pouvoir parler (ils écoutent la partie)
   #             "cimetiere" = vont au Cimetière où ils parlent entre eux
   morts: "muets"
+
+# Protection des joueurs (serveur Loup-Garou : pas de vraie mort)
+protection:
+  # Aucun dégât (feu de camp, chute, etc.)
+  joueurs-invincibles: true
+  # Pas de faim
+  pas-de-faim: true
